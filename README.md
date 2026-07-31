@@ -6,8 +6,6 @@ A fork of [woheller69/whoBIRD](https://github.com/woheller69/whoBIRD), restyled 
 the LP3. The bird identification itself is unchanged from upstream: on-device BirdNET, over 6,000
 species worldwide, no internet needed once the model is downloaded.
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="150"/> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="150"/> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="150"/>
-
 ## What this fork changes
 
 - Every screen uses [Light's `sdk:ui`](https://github.com/lightphone/light-sdk) components, pinned
