@@ -6,9 +6,9 @@ A fork of [woheller69/whoBIRD](https://github.com/woheller69/whoBIRD), restyled 
 the LP3. The bird identification itself is unchanged from upstream: on-device BirdNET, over 6,000
 species worldwide, no internet needed once the model is downloaded.
 
-| Listening | Settings |
-|---|---|
-| ![Listening](docs/screenshots/listening.png) | ![Settings](docs/screenshots/settings.png) |
+| Identified | Collection | Settings |
+|---|---|---|
+| ![Identified](docs/screenshots/identified.png) | ![Collection](docs/screenshots/collection.png) | ![Settings](docs/screenshots/settings.png) |
 
 ## What this fork changes
 
