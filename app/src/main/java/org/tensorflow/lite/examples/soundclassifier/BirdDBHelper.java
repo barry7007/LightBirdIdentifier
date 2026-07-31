@@ -137,6 +137,25 @@ public class BirdDBHelper extends SQLiteOpenHelper {
         return birdObservations;
     }
 
+    /** Deletes every observation for one species (used by the Collection grid's per-entry
+     * delete). Returns the deleted rows' timestamps so any associated .wav recordings can be
+     * cleaned up too. */
+    public synchronized List<Long> deleteEntriesForSpecies(int speciesId) {
+        SQLiteDatabase db = getWritableDatabase();
+        List<Long> millisList = new ArrayList<>();
+        Cursor cursor = db.rawQuery(
+                "SELECT " + COLUMN_MILLIS + " FROM " + TABLE_NAME + " WHERE " + COLUMN_SPECIES_ID + " = ?",
+                new String[]{String.valueOf(speciesId)});
+        if (cursor.moveToFirst()) {
+            do {
+                millisList.add(cursor.getLong(0));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        db.delete(TABLE_NAME, COLUMN_SPECIES_ID + " = ?", new String[]{String.valueOf(speciesId)});
+        return millisList;
+    }
+
     public static BirdDBHelper getInstance(Context context) {
         if (instance == null && context != null) {
             instance = new BirdDBHelper(context.getApplicationContext());

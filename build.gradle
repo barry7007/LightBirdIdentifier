@@ -1,8 +1,19 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 plugins {
-    id 'com.android.application' version '8.12.2' apply false
-    id 'com.android.library' version '8.12.2' apply false
-    id 'org.jetbrains.kotlin.android' version '2.3.21' apply false
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+}
+
+// Read by the grafted :sdk:ui build script (light-sdk/sdk/ui/build.gradle.kts)
+// via rootProject.ext[...] — keep in sync with the pinned submodule's own
+// root build.gradle.kts defaults.
+ext {
+    compileSdk = 36
+    minSdk = 33
+    targetSdk = 36
+    jvmTarget = "17"
 }
 
 task clean(type: Delete) {

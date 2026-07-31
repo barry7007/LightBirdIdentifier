@@ -13,6 +13,7 @@ import android.webkit.WebSettings
 import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import org.tensorflow.lite.examples.soundclassifier.databinding.ActivityBirdInfoBinding
+import org.tensorflow.lite.examples.soundclassifier.ui.setAppTopBar
 import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStreamReader
@@ -39,6 +40,11 @@ class BirdInfoActivity : BaseActivity() {
 
         binding.bottomAppBar.setOnApplyWindowInsetsListener(null)
         binding.bottomNavigationView.setOnApplyWindowInsetsListener(null)
+
+        binding.lightTopBar.setAppTopBar(
+            title = getString(R.string.title_bird_species),
+            onBack = { finish() },
+        )
         //Set aspect ratio for webview and icon
         val width = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val windowMetrics = windowManager.currentWindowMetrics
@@ -203,6 +209,8 @@ class BirdInfoActivity : BaseActivity() {
                 "BR" -> "pt_BR"
                 else -> "pt_PT"
             }
+        } else if (language == "nb" || language == "nn") {
+            language = "no"
         }
 
         var filename = "labels"+"_${language}.txt"    // TODO: Common definition for all classes

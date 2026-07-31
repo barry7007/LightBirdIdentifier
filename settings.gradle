@@ -5,6 +5,24 @@ pluginManagement {
         mavenCentral()
     }
 }
+
+// The Light SDK is consumed as source via the `light-sdk/` git submodule
+// (pinned to a specific upstream tag). `:sdk:ui` isn't published as an
+// artifact, so we graft it into this build as a real project. To bump the
+// SDK: git -C light-sdk fetch && git -C light-sdk checkout <ref>, then
+// git add light-sdk && git commit.
+def localProperties = new Properties()
+def localPropertiesFile = file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+// :sdk:ui transitively depends on the Light keyboard package from GitHub
+// Packages, which needs a token with read:packages. Set gpr.user/gpr.key in
+// local.properties (gitignored) or GH_PACKAGES_USER/GH_PACKAGES_TOKEN in the
+// environment.
+def ghUsername = localProperties.getProperty('gpr.user') ?: System.getenv('GH_PACKAGES_USER')
+def ghPassword = localProperties.getProperty('gpr.key') ?: System.getenv('GH_PACKAGES_TOKEN')
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -13,7 +31,33 @@ dependencyResolutionManagement {
         maven {
             setUrl("https://jitpack.io")
         }
+        maven {
+            name = "GitHubPackages-Keyboard"
+            url = uri("https://maven.pkg.github.com/lightphone/light-keyboard")
+            credentials {
+                username = ghUsername
+                password = ghPassword
+            }
+        }
+    }
+    // Reuse the SDK's own version catalog so this app never drifts from
+    // whatever the pinned submodule expects (Kotlin/AGP/Compose versions).
+    versionCatalogs {
+        libs {
+            from(files("light-sdk/gradle/libs.versions.toml"))
+        }
     }
 }
-rootProject.name = "whoBIRD"
+
+rootProject.name = "Chirp"
 include ':app'
+
+// Only :sdk:ui is needed (self-contained: no dependency on :sdk:client,
+// :sdk:shared, :lint-rules, or the light.sdk Gradle plugin, which is for
+// Light's tool-review sandboxing and doesn't apply to this standalone app).
+// :sdk is just a container project (no build logic); point it at the
+// submodule so Gradle doesn't look for a ./sdk dir at this repo's root.
+include ':sdk'
+project(':sdk').projectDir = file('light-sdk/sdk')
+include ':sdk:ui'
+project(':sdk:ui').projectDir = file('light-sdk/sdk/ui')

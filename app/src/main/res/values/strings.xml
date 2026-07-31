@@ -1,40 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">whoBIRD</string>
+    <string name="app_name" translatable="false">Chirp</string>
     <string name="samples_zero">No audio input: All audio samples are zero!</string>
     <string name="latitude">Lat</string>
     <string name="longitude">Lon</string>
     <string name="dialog_Later_button">Maybe later</string>
     <string name="dialog_StarOnGitHub">Do you like this app? Please give a star on GitHub or buy the developer a coffee via PayPal.</string>
     <string name="download_model">Download Model</string>
-    <string name="download_model_text">whoBIRD needs to download the BirdNET model (~ 39MB). \n No commercial use allowed \n(CC-BY-NC-SA 4.0 license)</string>
+    <string name="download_model_text">Chirp needs to download the BirdNET model (~ 39MB). \n No commercial use allowed \n(CC-BY-NC-SA 4.0 license)</string>
     <string name="start">LET\'S GO</string>
     <string name="error_download">Download error</string>
     <string name="error_audio_permission">Microphone permission not granted</string>
     <string name="error_location_permission">Location permission not granted</string>
-    <string name="show_images">Show images</string>
     <string name="clear_db">Observations deleted</string>
-    <string name="detailed_list">Detailed list</string>
     <string name="delete">Delete all observations?</string>
-    <string name="share_app">Share app</string>
-    <string name="settings_threshold">Threshold [%]</string>
-    <string name="settings_highpass">High-Pass Filter [Hz]</string>
-    <string name="source_unprocessed">Unprocessed</string>
-    <string name="source_microphone">Microphone</string>
-    <string name="source_voicerecognition">Voice recognition</string>
-    <string name="settings_audiosource">Audio Source</string>
-    <string name="settings_notification_sound">Notification sound</string>
-    <string name="save_wav">Save .wav files</string>
-    <string name="summary_save_wav">Saves a .wav file for each detection in Music directory. Requires Android 12+</string>
-    <string name="language">Language</string>
-    <string name="high_contrast_theme">High contrast</string>
-    <string name="settings_meta_extended">Weighted Meta Model</string>
-    <string name="summary_meta_extended">This method briefly requires more CPU resources when the location changes</string>
-    <string name="show_spectrogram">Show spectrogram</string>
-    <string name="summary_show_spectrogram">High CPU load, not recommended on slow devices</string>
-    <string name="meta_influence">Location/Date influence</string>
-    <string name="bluetooth_connection">Use Bluetooth</string>
-    <string name="manual_location">Set location</string>
-    <string name="error_invalid_GPS">Invalid GPS format</string>
-</resources>
 
+    <string name="title_birds_heard">Collection</string>
+    <string name="title_bird_species">Bird species</string>
+    <string name="title_settings">Settings</string>
+
+    <!-- Main / Result screen -->
+    <string name="listening_status">Listening for birds…</string>
+    <string name="paused_status">Paused</string>
+    <string name="confidence_match">%1$d%% match</string>
+    <string name="info_heard">HEARD</string>
+    <string name="info_location">LOCATION</string>
+    <string name="info_photo">PHOTO</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_listen">Listen</string>
+    <string name="nav_collection">Collection</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+
+    <!-- Collection grid / detail -->
+    <string name="collection_empty_title">No birds yet</string>
+    <string name="collection_empty_subtitle">Identified birds will build your collection here</string>
+    <string name="action_delete">Delete</string>
+    <string name="seen_date">Seen %1$s</string>
+    <string name="action_play_recording">Play recording</string>
+
+    <!-- Settings -->
+    <string name="settings_location_label">LOCATION</string>
+    <string name="settings_location_description">Used to tell how likely a species is at your location</string>
+    <string name="settings_threshold_label">THRESHOLD</string>
+    <string name="settings_threshold_description">Minimum confidence for a detection to be logged</string>
+    <string name="settings_save_recordings_label">SAVE RECORDINGS</string>
+    <string name="settings_save_recordings_description">Saves the audio clip for each detection so it can be played back from Collection</string>
+    <string name="settings_recordings_label">RECORDINGS</string>
+    <string name="settings_recordings_description">Tap to delete all saved recordings (your Collection history is not affected)</string>
+    <string name="settings_language_label">LANGUAGE</string>
+    <string name="settings_language_value">System settings</string>
+    <string name="value_on">On</string>
+    <string name="value_off">Off</string>
+    <string name="automatic_gps">Automatic (GPS)</string>
+    <string name="storage_none">None</string>
+    <string name="dialog_use_gps_instead">Use automatic GPS</string>
+    <string name="action_delete_all_recordings">Delete all recordings</string>
+
+    <!-- Location search -->
+    <string name="location_search_title">Search Location</string>
+    <string name="location_search_not_found">No matching places found. Try a different search.</string>
+</resources>

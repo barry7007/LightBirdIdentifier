@@ -110,6 +110,42 @@ public class WavUtils {
         return Environment.MEDIA_MOUNTED.equals(state);
     }
 
+    private static File getWavDir() {
+        return new File(Environment.getExternalStoragePublicDirectory(DIRECTORY_MUSIC).getPath() + "/whoBIRD");
+    }
+
+    /** Deletes the .wav recording for one detection, if it exists (used when a Collection
+     * entry is removed, so its recording doesn't linger with no way to reach it). */
+    public static void deleteWaveFile(long timestamp) {
+        File file = new File(getWavDir(), timestamp + ".wav");
+        if (file.exists()) {
+            file.delete();
+        }
+    }
+
+    /** Total bytes used by all saved recordings: surfaced in Settings so storage can be
+     * reclaimed on a device with no expandable storage. */
+    public static long getTotalRecordingsSize() {
+        File dir = getWavDir();
+        File[] files = dir.listFiles();
+        if (files == null) return 0L;
+        long total = 0L;
+        for (File file : files) {
+            total += file.length();
+        }
+        return total;
+    }
+
+    /** Deletes every saved recording (does not touch the Collection/observation history itself). */
+    public static void clearAllRecordings() {
+        File dir = getWavDir();
+        File[] files = dir.listFiles();
+        if (files == null) return;
+        for (File file : files) {
+            file.delete();
+        }
+    }
+
     public static byte[] convertFloatBufferToWavBytes(FloatBuffer floatBuffer) {
         // Ensure the FloatBuffer is in the correct position
         floatBuffer.rewind();

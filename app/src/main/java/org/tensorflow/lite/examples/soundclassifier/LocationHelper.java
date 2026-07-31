@@ -43,6 +43,7 @@ public class LocationHelper {
             oldLocation = preciseLocation;
             soundClassifier.runMetaInterpreter(oldLocation);
             oldLocationTime = 0;
+            LiveDetectionState.setManualPlaceName(sharedPreferences.getString("manual_location_name", null));
             return;
         }
 
@@ -65,6 +66,7 @@ public class LocationHelper {
                         oldLocation = roundLoc;
                         oldLocationTime = System.currentTimeMillis();
                         soundClassifier.runMetaInterpreter(roundLoc);
+                        LiveDetectionState.updatePlaceNameFromCoordinates(roundLoc.getLatitude(), roundLoc.getLongitude());
                     }
                 }
 

@@ -11,18 +11,6 @@
     <string name="error_download">Error de descàrrega</string>
     <string name="error_audio_permission">Permís al micròfon no concedit</string>
     <string name="error_location_permission">Permís d\'ubicació no concedit</string>
-    <string name="show_images">Mostrar imatges</string>
     <string name="clear_db">Observacions eliminades</string>
-    <string name="detailed_list">Llista detallada</string>
     <string name="delete">Suprimeix totes les observacions?</string>
-    <string name="share_app">Compartir aplicació</string>
-    <string name="settings_threshold">Llindar [%]</string>
-    <string name="settings_highpass">Filtre passaalt [Hz]</string>
-    <string name="source_unprocessed">No processat</string>
-    <string name="source_microphone">Micròfon</string>
-    <string name="source_voicerecognition">Reconeixament de vey</string>
-    <string name="settings_audiosource">Font d\'audio</string>
-    <string name="settings_notification_sound">Notification sound</string>
-    <string name="save_wav">Save .wav files</string>
-    <string name="summary_save_wav">Saves a .wav file for each detection in Music directory. Requires Android 12+</string>
 </resources>

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import org.tensorflow.lite.examples.soundclassifier.databinding.ActivityDownloadBinding
+import org.tensorflow.lite.examples.soundclassifier.ui.setAppTopBar
 
 class DownloadActivity  : BaseActivity() {
     private var binding: ActivityDownloadBinding? = null
@@ -11,6 +12,7 @@ class DownloadActivity  : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDownloadBinding.inflate(layoutInflater)
         setContentView(binding!!.root)
+        binding?.lightTopBar?.setAppTopBar(title = getString(R.string.app_name))
     }
 
     override fun onResume() {

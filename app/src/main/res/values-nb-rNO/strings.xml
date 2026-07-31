@@ -1,3 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="title_birds_heard">Samling</string>
+    <string name="title_bird_species">Fuglearter</string>
+    <string name="title_settings">Innstillinger</string>
+
+    <string name="listening_status">Lytter etter fugler…</string>
+    <string name="paused_status">Pauset</string>
+    <string name="confidence_match">%1$d %% treff</string>
+    <string name="info_heard">HØRT</string>
+    <string name="info_location">STED</string>
+    <string name="info_photo">FOTO</string>
+
+    <string name="nav_listen">Lytt</string>
+    <string name="nav_collection">Samling</string>
+    <string name="nav_settings">Innstillinger</string>
+    <string name="action_back">Tilbake</string>
+    <string name="action_close">Lukk</string>
+
+    <string name="collection_empty_title">Ingen fugler ennå</string>
+    <string name="collection_empty_subtitle">Identifiserte fugler bygger opp samlingen din her</string>
+    <string name="action_delete">Slett</string>
+    <string name="seen_date">Sett %1$s</string>
+    <string name="action_play_recording">Spill av opptak</string>
+
+    <string name="settings_location_label">STED</string>
+    <string name="settings_location_description">Brukes til å vurdere hvor sannsynlig en art er der du er</string>
+    <string name="settings_threshold_label">TERSKEL</string>
+    <string name="settings_threshold_description">Minste sikkerhet for at et funn skal bli logget</string>
+    <string name="settings_save_recordings_label">LAGRE OPPTAK</string>
+    <string name="settings_save_recordings_description">Lagrer lydklippet for hvert funn, slik at det kan spilles av fra Samling</string>
+    <string name="settings_recordings_label">OPPTAK</string>
+    <string name="settings_recordings_description">Trykk for å slette alle lagrede opptak (samlingen din berøres ikke)</string>
+    <string name="settings_language_label">SPRÅK</string>
+    <string name="settings_language_value">Systeminnstillinger</string>
+    <string name="value_on">På</string>
+    <string name="value_off">Av</string>
+    <string name="automatic_gps">Automatisk (GPS)</string>
+    <string name="storage_none">Ingen</string>
+    <string name="dialog_use_gps_instead">Bruk automatisk GPS</string>
+    <string name="action_delete_all_recordings">Slett alle opptak</string>
+
+    <string name="location_search_title">Søk etter sted</string>
+    <string name="location_search_not_found">Fant ingen steder som matcher. Prøv et annet søk.</string>
 </resources>

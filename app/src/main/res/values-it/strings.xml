@@ -11,26 +11,6 @@
     <string name="error_download">Errore durante il download</string>
     <string name="error_audio_permission">Accesso al microfono non autorizzato</string>
     <string name="error_location_permission">Accesso alla posizione non autorizzato</string>
-    <string name="show_images">Mostra immagini</string>
     <string name="clear_db">Osservazioni eliminate</string>
-    <string name="detailed_list">Elenco dettagliato</string>
     <string name="delete">Eliminare tutte le osservazioni?</string>
-    <string name="share_app">Condividi app</string>
-    <string name="settings_threshold">Soglia [%]</string>
-    <string name="settings_highpass">Filtro passa-alto [Hz]</string>
-    <string name="source_unprocessed">Non elaborato</string>
-    <string name="source_microphone">Microfono</string>
-    <string name="source_voicerecognition">Riconoscimento vocale</string>
-    <string name="settings_audiosource">Sorgente audio</string>
-    <string name="settings_notification_sound">Suono di notifica</string>
-    <string name="save_wav">Salva file .wav</string>
-    <string name="summary_save_wav">Salva un file .wav per ogni rilevamento nella directory Musica. Richiede Android 12+</string>
-    <string name="language">Lingua</string>
-    <string name="high_contrast_theme">Contrasto Alto</string>
-    <string name="settings_meta_extended">Metamodello ponderato</string>
-    <string name="summary_meta_extended">Questo metodo richiede temporaneamente più risorse della CPU quando la posizione cambia</string>
-    <string name="show_spectrogram">Mostra spettrogramma</string>
-    <string name="summary_show_spectrogram">Elevato utilizzo della CPU, non consigliato su dispositivi lenti</string>
-    <string name="meta_influence">Influenza di luogo e data</string>
-    <string name="bluetooth_connection">Usa Bluetooth</string>
 </resources>

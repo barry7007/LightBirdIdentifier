@@ -1,17 +1,21 @@
 plugins {
-    id 'com.android.application'
-    id 'kotlin-android'
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    compileSdk 35
+    compileSdk rootProject.ext.compileSdk
     android.buildFeatures.buildConfig true
     defaultConfig {
-        applicationId "org.woheller69.whobird"
-        minSdk 26
-        targetSdk 35
-        versionCode 54
-        versionName "5.4"
+        // Distinct from upstream whoBIRD so both can be installed side by side, and so this
+        // fork never collides with the original on a user's device.
+        applicationId "org.woheller69.whobird.chirp"
+        minSdk rootProject.ext.minSdk
+        targetSdk rootProject.ext.targetSdk
+        versionCode 1
+        versionName "1.0.0"
     }
 
     lintOptions{
@@ -24,25 +28,35 @@ android {
 
     buildFeatures {
         viewBinding true
+        compose true
     }
 
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = rootProject.ext.jvmTarget
     }
 
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Signed with the standard Android debug key so the published APK is installable
+            // without a keystore secret. Fine for sideloading; swap in a real key before ever
+            // publishing to a store, since changing the signing key later forces a reinstall.
+            signingConfig signingConfigs.debug
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     namespace 'org.tensorflow.lite.examples.soundclassifier'
     androidResources {
         generateLocaleConfig true
+    }
+    packagingOptions {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
     }
 }
 
@@ -51,6 +65,7 @@ dependencies {
     implementation "androidx.core:core-ktx:1.13.0"
     implementation "androidx.appcompat:appcompat:1.7.1"
     implementation "androidx.lifecycle:lifecycle-common-java8:2.9.2"
+    implementation "androidx.lifecycle:lifecycle-process:2.9.2"
     implementation "androidx.constraintlayout:constraintlayout:2.2.1"
     implementation "com.google.android.material:material:1.12.0"
     implementation 'com.google.ai.edge.litert:litert:1.2.0'
@@ -58,6 +73,29 @@ dependencies {
     implementation "com.squareup.okhttp3:okhttp:4.12.0"
     implementation "net.lingala.zip4j:zip4j:2.9.1"
     implementation 'uk.me.berndporr:iirj:1.7'
-    implementation 'com.github.woheller69:preferences:1.2'
     implementation 'com.github.woheller69:FreeDroidWarn:V1.+'
+
+    // Light Phone III native styling (LightTopBar, LightBarButton, LightTheme, …)
+    implementation project(':sdk:ui')
+    implementation platform(libs.compose.bom)
+    implementation libs.compose.ui
+    implementation libs.compose.ui.graphics
+    implementation libs.compose.material3
+    implementation libs.compose.activity
+    implementation libs.androidx.lifecycle.viewmodel.compose
+    debugImplementation libs.compose.ui.tooling
+    implementation libs.compose.ui.tooling.preview
+    implementation libs.kotlinx.coroutines
+
+    // Local-file bitmap decoding/caching for species photos (fetched+cached ourselves
+    // via SpeciesPhotoRepository, so no Coil network engine needed)
+    implementation "io.coil-kt.coil3:coil-compose:3.5.0"
+
+    // Location search (Open-Meteo geocoding) + reverse geocoding (Nominatim), same
+    // client stack as light-sdk's weather-custom example
+    implementation libs.ktor.client.core
+    implementation libs.ktor.client.okhttp
+    implementation libs.ktor.client.content.negotiation
+    implementation libs.ktor.serialization.json
+    implementation libs.kotlinx.serialization.json
 }

@@ -1,6 +1,8 @@
 <resources>
     <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.MaterialComponents">
+    <!-- NoActionBar: the system action bar (title + share/delete/save icons) is replaced by the
+         Compose LightTopBar inserted at the top of each screen. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.NoActionBar">
         <item name="colorPrimary">@color/orange</item>
         <item name="colorPrimaryDark">@color/dark_blue_gray700</item>
         <item name="colorAccent">@color/orange</item>
@@ -12,7 +14,7 @@
         <item name="toolbarStyle">@style/Widget.MaterialComponents.Toolbar.Primary</item>
     </style>
 
-    <style name="AppThemeHighContrast" parent="Theme.MaterialComponents">
+    <style name="AppThemeHighContrast" parent="Theme.MaterialComponents.NoActionBar">
         <item name="colorPrimary">@color/green</item>
         <item name="colorPrimaryDark">@color/dark_blue_gray700</item>
         <item name="colorAccent">@color/green</item>
