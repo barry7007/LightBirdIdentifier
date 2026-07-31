@@ -324,6 +324,19 @@ class SoundClassifier(
   }
 
   fun runMetaInterpreter(location: Location) {
+    // setupMetaInterpreter returns early when the meta model can't be read, which is the normal
+    // state on a first run: the model is downloaded after the app starts. A GPS fix can land
+    // before that finishes, and LocationHelper calls straight through to here from
+    // onLocationChanged, so without this guard the app dies with
+    // "lateinit property metaInputBuffer has not been initialized".
+    // Skipping is correct rather than merely safe: the meta model only reweights species by
+    // location and season, so until it exists there is nothing to apply the fix to. The next
+    // location update after the download re-runs this normally.
+    if (!::meta_interpreter.isInitialized || !::metaInputBuffer.isInitialized) {
+      Log.i(TAG, "Meta model not ready yet, ignoring this location update")
+      return
+    }
+
     val dayOfYear = LocalDate.now().dayOfYear
     val week = ceil( dayOfYear*48.0/366.0) //model year has 48 weeks
     lat = location.latitude.toFloat()
