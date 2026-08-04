@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -122,7 +120,11 @@ private fun ResultBlock(result: DetectionResult, locationText: String?, placeNam
     DisposableEffect(Unit) { onDispose { onPhotoAvailable(false) } }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Box(modifier = Modifier.fillMaxWidth().height(220.dp)) {
+        // 176dp, not 220: the match label needs its own line (see below), and at 220 the
+        // photo left too little room above the bottom bar — the scientific name fell off
+        // the first screen. Trimming the photo keeps percentage, common and scientific
+        // name all visible without scrolling.
+        Box(modifier = Modifier.fillMaxWidth().height(176.dp)) {
             if (photo != null) {
                 AsyncImage(
                     model = photo!!.file,
@@ -141,20 +143,20 @@ private fun ResultBlock(result: DetectionResult, locationText: String?, placeNam
         }
 
         Column(modifier = Modifier.padding(16.dp)) {
-            // A Row, not a Box with align(TopEnd): as siblings in a Box nothing reserved
-            // space for the match label, so a long common name ran underneath it. Weighting
-            // the name column makes the label's width a hard constraint on the title instead.
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                Column(modifier = Modifier.weight(1f)) {
-                    LightText(text = result.commonName, variant = LightTextVariant.Subtitle)
-                    LightText(text = result.scientificName, variant = LightTextVariant.Subheading)
-                }
-                androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(12.dp))
-                LightText(
-                    text = stringResource(R.string.confidence_match, result.confidencePercent),
-                    variant = LightTextVariant.Detail,
-                )
-            }
+            // The match label gets its own line above the name, following the same
+            // label-above-value shape as InfoSection below. It used to sit in a Box with
+            // align(TopEnd), where nothing reserved space for it and a long common name ran
+            // underneath it. Putting it beside the name in a Row fixes the overlap but costs
+            // the title the width it needs — "Eurasian Blackbird" then wraps to two lines and
+            // the second one collides with the bottom bar. Off its own line, the title keeps
+            // the full width and stays on one line.
+            LightText(
+                text = stringResource(R.string.confidence_match, result.confidencePercent),
+                variant = LightTextVariant.Detail,
+            )
+            androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(4.dp))
+            LightText(text = result.commonName, variant = LightTextVariant.Subtitle)
+            LightText(text = result.scientificName, variant = LightTextVariant.Subheading)
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
             ThinDivider()
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
