@@ -32,7 +32,6 @@ import org.tensorflow.lite.examples.soundclassifier.ui.BottomNavDestination
 import org.tensorflow.lite.examples.soundclassifier.ui.setAppBottomNav
 import org.tensorflow.lite.examples.soundclassifier.ui.setAppTopBar
 import org.tensorflow.lite.examples.soundclassifier.ui.setMainScreenContent
-import org.woheller69.freeDroidWarn.FreeDroidWarn
 
 class MainActivity : BaseActivity() {
 
@@ -58,7 +57,6 @@ class MainActivity : BaseActivity() {
 
     soundClassifier = SoundClassifier(this, SoundClassifier.Options())
 
-    FreeDroidWarn.showWarningOnUpgrade(this, BuildConfig.VERSION_CODE)
     if (GithubStar.shouldShowStarDialog(this)) GithubStar.starDialog(this, "https://github.com/woheller69/whoBIRD")
 
     requestPermissions()

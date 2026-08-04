@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -139,15 +141,18 @@ private fun ResultBlock(result: DetectionResult, locationText: String?, placeNam
         }
 
         Column(modifier = Modifier.padding(16.dp)) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                Column {
+            // A Row, not a Box with align(TopEnd): as siblings in a Box nothing reserved
+            // space for the match label, so a long common name ran underneath it. Weighting
+            // the name column makes the label's width a hard constraint on the title instead.
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                Column(modifier = Modifier.weight(1f)) {
                     LightText(text = result.commonName, variant = LightTextVariant.Subtitle)
                     LightText(text = result.scientificName, variant = LightTextVariant.Subheading)
                 }
+                androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(12.dp))
                 LightText(
                     text = stringResource(R.string.confidence_match, result.confidencePercent),
                     variant = LightTextVariant.Detail,
-                    modifier = Modifier.align(Alignment.TopEnd),
                 )
             }
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))

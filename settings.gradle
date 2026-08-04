@@ -29,9 +29,6 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven {
-            setUrl("https://jitpack.io")
-        }
-        maven {
             name = "GitHubPackages-Keyboard"
             url = uri("https://maven.pkg.github.com/lightphone/light-keyboard")
             credentials {
