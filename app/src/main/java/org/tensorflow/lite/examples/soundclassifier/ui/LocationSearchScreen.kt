@@ -27,7 +27,6 @@ import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
 import com.thelightphone.sdk.ui.LightTextInputEditor
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import com.thelightphone.sdk.ui.LightTopBar
 import com.thelightphone.sdk.ui.LightTopBarCenter
@@ -53,7 +52,7 @@ fun LocationSearchScreen(onSelect: (LocationResult) -> Unit, onCancel: () -> Uni
     val scope = rememberCoroutineScope()
     val notFoundMessage = stringResource(R.string.location_search_not_found)
 
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
             when (val m = mode) {
                 is LocationSearchMode.Input -> {

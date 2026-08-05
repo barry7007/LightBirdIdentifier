@@ -16,7 +16,6 @@ import com.thelightphone.sdk.ui.LightBarButton
 import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIconConfiguration
 import com.thelightphone.sdk.ui.LightIcons
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import com.thelightphone.sdk.ui.LightTopBar
 import com.thelightphone.sdk.ui.LightTopBarCenter
@@ -42,7 +41,7 @@ fun AppTopBar(
     extraActions: List<TopBarAction> = emptyList(),
 ) {
     val colors by LightThemeController.colors.collectAsState()
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         Column(modifier = Modifier.fillMaxWidth()) {
             LightTopBar(
                 leftButton = onBack?.let {

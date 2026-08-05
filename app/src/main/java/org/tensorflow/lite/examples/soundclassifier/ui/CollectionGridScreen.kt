@@ -36,7 +36,6 @@ import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import org.tensorflow.lite.examples.soundclassifier.R
 import org.tensorflow.lite.examples.soundclassifier.photo.BirdAssetCatalog
@@ -68,7 +67,7 @@ fun CollectionGridScreen(
 
     GrayscaleFilterEffect(active = visiblePhotoCount > 0)
 
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         if (entries.isEmpty()) {
             EmptyCollectionState()
         } else {

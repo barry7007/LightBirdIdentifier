@@ -11,30 +11,17 @@ pluginManagement {
 // artifact, so we graft it into this build as a real project. To bump the
 // SDK: git -C light-sdk fetch && git -C light-sdk checkout <ref>, then
 // git add light-sdk && git commit.
-def localProperties = new Properties()
-def localPropertiesFile = file('local.properties')
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.withInputStream { localProperties.load(it) }
-}
-// :sdk:ui transitively depends on the Light keyboard package from GitHub
-// Packages, which needs a token with read:packages. Set gpr.user/gpr.key in
-// local.properties (gitignored) or GH_PACKAGES_USER/GH_PACKAGES_TOKEN in the
-// environment.
-def ghUsername = localProperties.getProperty('gpr.user') ?: System.getenv('GH_PACKAGES_USER')
-def ghPassword = localProperties.getProperty('gpr.key') ?: System.getenv('GH_PACKAGES_TOKEN')
-
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
+        // :sdk:ui transitively depends on the Light keyboard library. Upstream moved it from
+        // GitHub Packages to JitPack in 0.1.0 (PR #144), which is why no credentials are needed
+        // here any more: building this repo used to require a GitHub token with read:packages.
         maven {
-            name = "GitHubPackages-Keyboard"
-            url = uri("https://maven.pkg.github.com/lightphone/light-keyboard")
-            credentials {
-                username = ghUsername
-                password = ghPassword
-            }
+            name = "JitPack"
+            url = uri("https://jitpack.io")
         }
     }
     // Reuse the SDK's own version catalog so this app never drifts from

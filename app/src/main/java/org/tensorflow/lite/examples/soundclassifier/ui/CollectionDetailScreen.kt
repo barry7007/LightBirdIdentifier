@@ -31,7 +31,6 @@ import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import org.tensorflow.lite.examples.soundclassifier.R
 import org.tensorflow.lite.examples.soundclassifier.location.GeocodingRepository
@@ -70,7 +69,7 @@ fun CollectionDetailScreen(
 
     GrayscaleFilterEffect(active = photo != null)
 
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         Column(
             modifier = Modifier
                 .fillMaxSize()

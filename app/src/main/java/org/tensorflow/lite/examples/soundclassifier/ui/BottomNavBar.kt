@@ -14,7 +14,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import org.tensorflow.lite.examples.soundclassifier.LiveDetectionState
 import org.tensorflow.lite.examples.soundclassifier.R
@@ -34,7 +33,7 @@ fun AppBottomNav(
     val colors by LightThemeController.colors.collectAsState()
     val isPaused by LiveDetectionState.isPaused.collectAsState()
 
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

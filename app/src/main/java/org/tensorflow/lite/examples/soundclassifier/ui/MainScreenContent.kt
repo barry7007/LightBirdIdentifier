@@ -32,7 +32,6 @@ import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import org.tensorflow.lite.examples.soundclassifier.DetectionResult
 import org.tensorflow.lite.examples.soundclassifier.LiveDetectionState
@@ -54,7 +53,7 @@ fun MainScreenContent() {
 
     GrayscaleFilterEffect(active = primaryHasPhoto || secondaryHasPhoto)
 
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         if (primary == null && secondary == null) {
             IdleState(isPaused = isPaused, locationText = locationText, placeName = placeName)
         } else {

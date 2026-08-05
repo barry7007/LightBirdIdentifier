@@ -33,12 +33,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # :sdk:ui transitively pulls the Light keyboard package from GitHub Packages, which the
-      # default GITHUB_TOKEN cannot read because it lives under the lightphone org.
+      # No credentials needed since the SDK bump to 0.1.0: upstream moved the keyboard library
+      # from GitHub Packages to JitPack (PR #144), which is all GH_CI_USER/GH_CI_TOKEN were for.
       - name: Build release APK
-        env:
-          GH_PACKAGES_USER: ${{ secrets.GH_CI_USER }}
-          GH_PACKAGES_TOKEN: ${{ secrets.GH_CI_TOKEN }}
         run: ./gradlew assembleRelease --stacktrace
 
       - name: Name the APK after the tag

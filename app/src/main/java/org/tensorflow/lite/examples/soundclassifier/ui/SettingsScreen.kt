@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
-import com.thelightphone.sdk.ui.LightTheme
 import com.thelightphone.sdk.ui.LightThemeController
 import org.tensorflow.lite.examples.soundclassifier.R
 
@@ -51,7 +50,7 @@ fun SettingsScreen(
     var showLocationMenu by remember { mutableStateOf(false) }
     var showClearRecordingsMenu by remember { mutableStateOf(false) }
 
-    LightTheme(colors = colors) {
+    ChirpTheme(colors = colors) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
