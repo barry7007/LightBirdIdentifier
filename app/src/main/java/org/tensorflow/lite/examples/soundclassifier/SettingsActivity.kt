@@ -2,11 +2,10 @@ package org.tensorflow.lite.examples.soundclassifier
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.provider.Settings as AndroidSettings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.PreferenceManager
+import org.tensorflow.lite.examples.soundclassifier.display.GrayscaleFilter
 import org.tensorflow.lite.examples.soundclassifier.databinding.ActivitySettingsBinding
 import org.tensorflow.lite.examples.soundclassifier.ui.BottomNavDestination
 import org.tensorflow.lite.examples.soundclassifier.ui.SettingsState
@@ -70,6 +69,7 @@ class SettingsActivity : BaseActivity() {
             thresholdPercent = sharedPref.getInt("model_threshold", 30),
             saveRecordingsEnabled = saveRecordingsEnabled,
             recordingsStorageSummary = formatStorage(WavUtils.getTotalRecordingsSize()),
+            colourPhotosEnabled = if (GrayscaleFilter.canShowColour(this)) GrayscaleFilter.isColourEnabled(this) else null,
         )
         binding.settingsContent.setSettingsScreen(
             state = state,
@@ -90,18 +90,11 @@ class SettingsActivity : BaseActivity() {
                 WavUtils.clearAllRecordings()
                 renderSettings()
             },
-            onLanguageClick = { openLanguageSettings() },
+            onToggleColourPhotos = {
+                GrayscaleFilter.setColourEnabled(this, !GrayscaleFilter.isColourEnabled(this))
+                renderSettings()
+            },
         )
-    }
-
-    private fun openLanguageSettings() {
-        val intent = Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS)
-        intent.addCategory(Intent.CATEGORY_DEFAULT)
-        intent.data = Uri.parse("package:$packageName")
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-        intent.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-        startActivity(intent)
     }
 
     private fun formatStorage(bytes: Long): String {

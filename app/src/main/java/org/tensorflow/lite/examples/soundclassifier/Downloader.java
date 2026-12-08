@@ -43,7 +43,6 @@ public class Downloader {
     static long modelSize;
 
     public static boolean checkModels(final Activity activity) {
-        if (true) return true; // TEMP: local UI screenshot verification only, revert before commit
         File modelFile = new File(activity.getDir("filesdir", Context.MODE_PRIVATE) + "/" + modelFILE);
         File metaModelFile = new File(activity.getDir("filesdir", Context.MODE_PRIVATE) + "/" + metaModelFILE);
         String calcModelMD5 = "";

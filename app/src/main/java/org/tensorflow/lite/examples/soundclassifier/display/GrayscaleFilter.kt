@@ -29,6 +29,9 @@ object GrayscaleFilter {
     private const val KEY_ENABLED = "accessibility_display_daltonizer_enabled"
     private const val PREF_SUSPENDED = "grayscale_filter_suspended"
 
+    /** The "Colour photos" setting. Off means photos stay grayscale like the rest of LightOS. */
+    const val PREF_COLOUR_PHOTOS = "colour_photos"
+
     private var wantCount = 0
     private var processObserverInstalled = false
 
@@ -64,7 +67,31 @@ object GrayscaleFilter {
         }
     }
 
+    /** Colour needs the adb grant; without it the setting would do nothing, so it is hidden. */
+    @JvmStatic
+    fun canShowColour(context: Context): Boolean =
+        context.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    @JvmStatic
+    fun isColourEnabled(context: Context): Boolean =
+        PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_COLOUR_PHOTOS, true)
+
+    /** Stores the setting and applies it at once to any photo already on screen. */
+    @JvmStatic
+    @Synchronized
+    fun setColourEnabled(context: Context, enabled: Boolean) {
+        val appContext = context.applicationContext
+        PreferenceManager.getDefaultSharedPreferences(appContext).edit()
+            .putBoolean(PREF_COLOUR_PHOTOS, enabled)
+            .apply()
+        if (wantCount > 0) {
+            if (enabled) applyDisabled(appContext) else applyEnabled(appContext)
+        }
+    }
+
     private fun applyDisabled(context: Context) {
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_COLOUR_PHOTOS, true)) return
         val ok = runCatching { Settings.Secure.putInt(context.contentResolver, KEY_ENABLED, 0) }
             .getOrDefault(false)
         if (ok) {

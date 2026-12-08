@@ -31,8 +31,8 @@
     <string name="settings_save_recordings_description">Lagrer lydklippet for hvert funn, slik at det kan spilles av fra Samling</string>
     <string name="settings_recordings_label">OPPTAK</string>
     <string name="settings_recordings_description">Trykk for å slette alle lagrede opptak (samlingen din berøres ikke)</string>
-    <string name="settings_language_label">SPRÅK</string>
-    <string name="settings_language_value">Systeminnstillinger</string>
+    <string name="settings_colour_photos_label">FARGEBILDER</string>
+    <string name="settings_colour_photos_description">Viser fuglebilder i farger i stedet for gråtoner</string>
     <string name="value_on">På</string>
     <string name="value_off">Av</string>
     <string name="automatic_gps">Automatisk (GPS)</string>

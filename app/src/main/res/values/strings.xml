@@ -50,8 +50,8 @@
     <string name="settings_save_recordings_description">Saves the audio clip for each detection so it can be played back from Collection</string>
     <string name="settings_recordings_label">RECORDINGS</string>
     <string name="settings_recordings_description">Tap to delete all saved recordings (your Collection history is not affected)</string>
-    <string name="settings_language_label">LANGUAGE</string>
-    <string name="settings_language_value">System settings</string>
+    <string name="settings_colour_photos_label">COLOUR PHOTOS</string>
+    <string name="settings_colour_photos_description">Shows bird photos in colour instead of grayscale</string>
     <string name="value_on">On</string>
     <string name="value_off">Off</string>
     <string name="automatic_gps">Automatic (GPS)</string>

@@ -29,8 +29,12 @@ Installs alongside the original whoBIRD rather than replacing it: the applicatio
 Download the APK from [Releases](../../releases):
 
 ```sh
-adb install -r Chirp-v1.0.0.apk
+adb install Chirp-v1.0.2.apk
 ```
+
+Coming from 1.0.0 or 1.0.1? Uninstall it first (`adb uninstall org.woheller69.whobird.chirp`):
+those two were signed with different keys, so nothing installs over them. From 1.0.2 on, updates
+install in place.
 
 On first start it downloads the BirdNET model (~39 MB), then begins listening.
 
@@ -45,6 +49,10 @@ calls, at the cost of more false positives.
 **Save recordings**: keeps the audio clip for each detection so it can be replayed from
 Collection. Files go to the Music directory and are never deleted automatically; clear them from
 the "Recordings" row in Settings.
+
+**Colour photos**: shows bird photos in colour or leaves them grayscale. The row only appears once
+colour is possible, which takes a one-time grant:
+`adb shell pm grant org.woheller69.whobird.chirp android.permission.WRITE_SECURE_SETTINGS`.
 
 ## Building
 

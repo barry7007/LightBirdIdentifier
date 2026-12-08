@@ -30,7 +30,11 @@ class CollectionDetailActivity : BaseActivity() {
         )
         binding.detailContent.setCollectionDetail(
             detail = detail,
-            onPlayRecording = { WavUtils.playWaveFile(this, detail.millis) },
+            onPlayRecording = if (WavUtils.hasWaveFile(detail.millis)) {
+                { WavUtils.playWaveFile(this, detail.millis) }
+            } else {
+                null
+            },
             onDeleteConfirmed = {
                 val deletedMillis = BirdDBHelper.getInstance(this).deleteEntriesForSpecies(detail.speciesIndex)
                 deletedMillis.forEach { WavUtils.deleteWaveFile(it) }

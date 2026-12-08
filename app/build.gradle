@@ -14,8 +14,8 @@ android {
         applicationId "org.woheller69.whobird.chirp"
         minSdk rootProject.ext.minSdk
         targetSdk rootProject.ext.targetSdk
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.0.2"
     }
 
     lintOptions{
@@ -35,14 +35,25 @@ android {
         jvmTarget = rootProject.ext.jvmTarget
     }
 
+    signingConfigs {
+        // The Light SDK's shared developer key, from the light-sdk submodule. It is the same
+        // on every machine, so each release installs over the last one. (1.0.0 and 1.0.1 were
+        // signed with whatever debug key the build machine generated, a different one each
+        // time, so neither could be updated in place.) The key is public: fine for
+        // sideloading, not for a store.
+        lightsdkDev {
+            storeFile file('../light-sdk/sdk/keys/lightsdk-dev.jks')
+            storePassword 'android'
+            keyAlias 'lightsdk-dev'
+            keyPassword 'android'
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // Signed with the standard Android debug key so the published APK is installable
-            // without a keystore secret. Fine for sideloading; swap in a real key before ever
-            // publishing to a store, since changing the signing key later forces a reinstall.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.lightsdkDev
         }
     }
     compileOptions {

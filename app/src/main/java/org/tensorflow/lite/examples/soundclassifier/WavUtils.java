@@ -114,6 +114,11 @@ public class WavUtils {
         return new File(Environment.getExternalStoragePublicDirectory(DIRECTORY_MUSIC).getPath() + "/whoBIRD");
     }
 
+    /** Whether a clip was saved for this detection; the detail screen hides Play without one. */
+    public static boolean hasWaveFile(long timestamp) {
+        return new File(getWavDir(), timestamp + ".wav").exists();
+    }
+
     /** Deletes the .wav recording for one detection, if it exists (used when a Collection
      * entry is removed, so its recording doesn't linger with no way to reach it). */
     public static void deleteWaveFile(long timestamp) {

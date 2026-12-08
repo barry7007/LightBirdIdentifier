@@ -2,41 +2,30 @@ package org.tensorflow.lite.examples.soundclassifier
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import org.tensorflow.lite.examples.soundclassifier.databinding.ActivityDownloadBinding
-import org.tensorflow.lite.examples.soundclassifier.ui.setAppTopBar
+import androidx.compose.ui.platform.ComposeView
+import org.tensorflow.lite.examples.soundclassifier.ui.setDownloadScreen
 
-class DownloadActivity  : BaseActivity() {
-    private var binding: ActivityDownloadBinding? = null
+class DownloadActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityDownloadBinding.inflate(layoutInflater)
-        setContentView(binding!!.root)
-        binding?.lightTopBar?.setAppTopBar(title = getString(R.string.app_name))
+        setContentView(
+            ComposeView(this).apply {
+                setDownloadScreen(
+                    onDownload = { ModelDownload.start(this@DownloadActivity) },
+                    onDone = ::startMain,
+                )
+            },
+        )
     }
 
     override fun onResume() {
         super.onResume()
-        if (Downloader.checkModels(this)){
-            // call Main Activity
-            binding?.downloadProgress?.setProgress(100)
-            binding?.downloadProgress?.setVisibility(View.VISIBLE)
-            binding?.buttonStart?.setVisibility(View.VISIBLE)
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
+        if (Downloader.checkModels(this)) startMain()
     }
 
-    fun download(view: View) {
-        binding?.downloadProgress?.setVisibility(View.VISIBLE)
-        binding?.buttonStart?.setVisibility(View.INVISIBLE)
-        Downloader.downloadModels(this, binding)
-    }
-
-    fun startMain(view: View) {
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
+    private fun startMain() {
+        if (isFinishing) return
+        startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
 }

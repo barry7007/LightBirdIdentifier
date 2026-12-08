@@ -53,7 +53,7 @@ data class CollectionDetail(
 @Composable
 fun CollectionDetailScreen(
     detail: CollectionDetail,
-    onPlayRecording: () -> Unit,
+    onPlayRecording: (() -> Unit)?,
     onDeleteConfirmed: () -> Unit,
 ) {
     val colors by LightThemeController.colors.collectAsState()
@@ -113,8 +113,12 @@ fun CollectionDetailScreen(
                 ThinDivider()
                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
 
-                ActionRow(icon = LightIcons.PLAY, label = stringResource(R.string.action_play_recording), onClick = onPlayRecording)
-                androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
+                // Null when this bird has no saved clip ("Save recordings" was off when it was
+                // heard): a play row that does nothing is worse than no row.
+                if (onPlayRecording != null) {
+                    ActionRow(icon = LightIcons.PLAY, label = stringResource(R.string.action_play_recording), onClick = onPlayRecording)
+                    androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
+                }
                 ActionRow(icon = LightIcons.TRASH, label = stringResource(R.string.action_delete), onClick = { showDeleteMenu = true })
             }
         }
@@ -171,7 +175,7 @@ private fun formatLocation(latitude: Float, longitude: Float): String =
 
 fun ComposeView.setCollectionDetail(
     detail: CollectionDetail,
-    onPlayRecording: () -> Unit,
+    onPlayRecording: (() -> Unit)?,
     onDeleteConfirmed: () -> Unit,
 ) {
     setContent { CollectionDetailScreen(detail, onPlayRecording, onDeleteConfirmed) }

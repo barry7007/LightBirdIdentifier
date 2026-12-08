@@ -34,6 +34,8 @@ data class SettingsState(
     val thresholdPercent: Int,
     val saveRecordingsEnabled: Boolean,
     val recordingsStorageSummary: String,
+    /** Null hides the row: colour needs an adb grant this install does not have. */
+    val colourPhotosEnabled: Boolean? = null,
 )
 
 @Composable
@@ -44,7 +46,7 @@ fun SettingsScreen(
     onThresholdChange: (Int) -> Unit,
     onToggleSaveRecordings: () -> Unit,
     onConfirmClearRecordings: () -> Unit,
-    onLanguageClick: () -> Unit,
+    onToggleColourPhotos: () -> Unit,
 ) {
     val colors by LightThemeController.colors.collectAsState()
     var showLocationMenu by remember { mutableStateOf(false) }
@@ -105,14 +107,16 @@ fun SettingsScreen(
                 description = stringResource(R.string.settings_recordings_description),
                 onClick = { showClearRecordingsMenu = true },
             )
-            SettingsDivider()
+            if (state.colourPhotosEnabled != null) {
+                SettingsDivider()
 
-            SettingsRow(
-                label = stringResource(R.string.settings_language_label),
-                value = stringResource(R.string.settings_language_value),
-                description = null,
-                onClick = onLanguageClick,
-            )
+                SettingsRow(
+                    label = stringResource(R.string.settings_colour_photos_label),
+                    value = stringResource(if (state.colourPhotosEnabled) R.string.value_on else R.string.value_off),
+                    description = stringResource(R.string.settings_colour_photos_description),
+                    onClick = onToggleColourPhotos,
+                )
+            }
         }
 
         if (showLocationMenu) {
@@ -186,9 +190,9 @@ fun ComposeView.setSettingsScreen(
     onThresholdChange: (Int) -> Unit,
     onToggleSaveRecordings: () -> Unit,
     onConfirmClearRecordings: () -> Unit,
-    onLanguageClick: () -> Unit,
+    onToggleColourPhotos: () -> Unit,
 ) {
     setContent {
-        SettingsScreen(state, onLocationClick, onUseAutomaticGps, onThresholdChange, onToggleSaveRecordings, onConfirmClearRecordings, onLanguageClick)
+        SettingsScreen(state, onLocationClick, onUseAutomaticGps, onThresholdChange, onToggleSaveRecordings, onConfirmClearRecordings, onToggleColourPhotos)
     }
 }
